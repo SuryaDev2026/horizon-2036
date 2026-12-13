@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HORIZON 2036 — Manifestation, IQ Mind Gym &amp; World Tour Gateway</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <script defer src="js/data/destinations.js"></script>
+    <script defer src="js/data/puzzles.js"></script>
+    <script defer src="js/data/motivation.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar" id="topbar">
+      <div class="container topbar-inner">
+        <a href="#gateway" class="brand">
+          <span class="brand-mark">◈</span>
+          <span class="brand-text">HORIZON <span class="accent-text">2036</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#gateway">Gateway</a>
+          <a href="#world-tour">World Tour</a>
+          <a href="#mind-gym">IQ Mind Gym</a>
+          <a href="#manifestation">Manifestation</a>
+          <a href="#sanctuary">Sanctuary</a>
+        </nav>
+        <div class="topbar-badges">
+          <div class="hud-pill" title="Current Mind Rank and XP">
+            <span class="hud-label" id="nav-rank">Explorer</span>
+            <span class="hud-value mono" id="nav-xp">0 XP</span>
+          </div>
+          <div class="hud-pill hud-pill-teal" title="Stamped countries in your World Passport">
+            <span>Passport</span>
+            <span class="hud-value mono" id="nav-stamps">0/12</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- SECTION 1: 2036 GATEWAY HERO -->
+      <section class="hero" id="gateway">
+        <div class="hero-media">
+          <img
+            src="assets/images/hero-nz-camper.jpg"
+            alt="Camper van parked beside Lake Tekapo beneath the Southern Alps in New Zealand at sunrise"
+            class="hero-img"
+          />
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="container hero-content">
+          <div class="hero-eyebrow" id="hero-greeting">
+            Good afternoon, Surya • Your 2036 Gateway is open
+          </div>
+          <h1 class="hero-title">
+            Step Into <span class="accent-gradient">2036</span>.<br />
+            Become the Architect of Your Freedom.
+          </h1>
+          <p class="hero-subtitle">
+            Every puzzle you solve sharpens the mind that earns your freedom. Every country you explore
+            keeps your horizon vast. Wake up in a camper van beside Lake Tekapo, ride through the Swiss Alps,
+            and step forward today as the person you are becoming ten years from now.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#mind-gym" class="btn btn-primary">Train Your IQ Now</a>
+            <a href="#world-tour" class="btn btn-glass">Explore World Tour</a>
+            <a href="#manifestation" class="btn btn-ghost">Enter 2036 Manifestation</a>
+          </div>
+
+          <!-- LIVE 10-YEAR COUNTDOWN -->
+          <div class="countdown-panel glass-panel" aria-label="Countdown to December 13, 2036">
+            <div class="countdown-header">
+              <span class="pulse-dot"></span>
+              <span>10-YEAR HORIZON COUNTDOWN • TARGET: DECEMBER 13, 2036</span>
+            </div>
+            <div class="countdown-grid">
+              <div class="countdown-cell">
+                <span class="countdown-num mono" id="cd-days">0000</span>
+                <span class="countdown-unit">Days</span>
+              </div>
+              <div class="countdown-cell">
+                <span class="countdown-num mono" id="cd-hours">00</span>
+                <span class="countdown-unit">Hours</span>
+              </div>
+              <div class="countdown-cell">
+                <span class="countdown-num mono" id="cd-minutes">00</span>
+                <span class="countdown-unit">Minutes</span>
+              </div>
+              <div class="countdown-cell">
+                <span class="countdown-num mono" id="cd-seconds">00</span>
+                <span class="countdown-unit">Seconds</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- DAILY 4 PILLARS + STREAK -->
+          <div class="pillars-bar glass-panel">
+            <div class="pillars-top">
+              <div>
+                <h2 class="pillars-heading">Today's 4 Pillars of 2036 Momentum</h2>
+                <p class="pillars-sub">Complete small daily wins to compound into an extraordinary decade.</p>
+              </div>
+              <div class="streak-badge">
+                <span class="streak-flame">★</span>
+                <span><strong id="streak-count">0</strong> Day Streak</span>
+              </div>
+            </div>
+            <div class="pillars-grid" id="pillars-grid">
+              <button type="button" class="pillar-card" data-pillar="craft">
+                <span class="pillar-check">✓</span>
+                <span class="pillar-text">
+                  <strong>Master Your Craft</strong>
+                  <small>Deep engineering &amp; skill focus</small>
+                </span>
+                <span class="pillar-xp mono">+15 XP</span>
+              </button>
+              <button type="button" class="pillar-card" data-pillar="iq">
+                <span class="pillar-check">✓</span>
+                <span class="pillar-text">
+                  <strong>Solve an IQ Challenge</strong>
+                  <small>Logic, patterns or memory</small>
+                </span>
+                <span class="pillar-xp mono">+15 XP</span>
+              </button>
+              <button type="button" class="pillar-card" data-pillar="world">
+                <span class="pillar-check">✓</span>
+                <span class="pillar-text">
+                  <strong>Explore a New Place</strong>
+                  <small>Stamp a country or learn a fact</small>
+                </span>
+                <span class="pillar-xp mono">+15 XP</span>
+              </button>
+              <button type="button" class="pillar-card" data-pillar="manifest">
+                <span class="pillar-check">✓</span>
+                <span class="pillar-text">
+                  <strong>Lock Daily Manifestation</strong>
+                  <small>Write your 2036 intention</small>
+                </span>
+                <span class="pillar-xp mono">+15 XP</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- DAILY SPARK -->
+          <div class="spark-strip glass-panel">
+            <div class="spark-badge">DAILY SPARK</div>
+            <p class="spark-text" id="spark-quote">
+              "You do not rise to the level of your dreams. You rise to the precision of your daily systems."
+            </p>
+            <button type="button" class="btn btn-sm btn-ghost" id="shuffle-spark-btn">New Spark</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: WORLD TOUR & CAMPER VAN ATLAS -->
+      <section class="section" id="world-tour">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">WORLD TOUR &amp; GLOBAL KNOWLEDGE</span>
+            <h2 class="section-title">The Open Road Across Continents</h2>
+            <p class="section-lead">
+              Visualize waking up in a camper van in New Zealand, gliding over Swiss alpine passes, and
+              learning remarkable facts about cities across our planet. Click any destination to open its full dossier.
+            </p>
+          </div>
+
+          <!-- FEATURED EXPEDITIONS: NEW ZEALAND & SWITZERLAND -->
+          <div class="featured-grid">
+            <article class="featured-card" data-open-country="new-zealand">
+              <div class="featured-media">
+                <img
+                  src="assets/images/hero-nz-camper.jpg"
+                  alt="Camper van beside Lake Tekapo in New Zealand"
+                  loading="lazy"
+                />
+                <span class="featured-pill">Signature Camper Van Loop</span>
+              </div>
+              <div class="featured-body">
+                <div class="featured-meta">🇳🇿 NEW ZEALAND • 44.00° S, 170.48° E</div>
+                <h3>South Island Camper Van Freedom</h3>
+                <p>
+                  Freedom-camp beside electric-turquoise Lake Tekapo, brew coffee under the Southern Alps,
+                  and drive into the misty granite cliffs of Milford Sound.
+                </p>
+                <div class="featured-footer">
+                  <span class="mono">Best: Nov – Mar</span>
+                  <button type="button" class="btn btn-sm btn-primary">Open Expedition Dossier</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="featured-card" data-open-country="switzerland">
+              <div class="featured-media">
+                <img
+                  src="assets/images/switzerland-alps.jpg"
+                  alt="Lauterbrunnen Valley and Swiss panoramic mountain train"
+                  loading="lazy"
+                />
+                <span class="featured-pill pill-teal">Alpine Grand Tour</span>
+              </div>
+              <div class="featured-body">
+                <div class="featured-meta">🇨🇭 SWITZERLAND • 46.59° N, 7.91° E</div>
+                <h3>Lauterbrunnen, Zermatt &amp; Alpine Passes</h3>
+                <p>
+                  Camp beneath 72 plunging valley waterfalls, cross dramatic stone viaducts by mountain rail,
+                  and watch sunrise paint the Matterhorn gold.
+                </p>
+                <div class="featured-footer">
+                  <span class="mono">Best: Jun – Sep</span>
+                  <button type="button" class="btn btn-sm btn-primary">Open Expedition Dossier</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- FILTER BAR -->
+          <div class="atlas-toolbar">
+            <div class="filter-pills" id="atlas-filters">
+              <button type="button" class="filter-btn active" data-filter="all">All 12 Countries</button>
+              <button type="button" class="filter-btn" data-filter="camper">Camper Van Routes</button>
+              <button type="button" class="filter-btn" data-filter="alpine">Alpine &amp; Fjords</button>
+              <button type="button" class="filter-btn" data-filter="culture">Culture &amp; Cities</button>
+              <button type="button" class="filter-btn" data-filter="bucket">My Bucket List</button>
+            </div>
+          </div>
+
+          <!-- 12-COUNTRY ATLAS GRID -->
+          <div class="atlas-grid" id="atlas-grid"></div>
+
+          <!-- DISCOVERY DECK + DIGITAL PASSPORT -->
+          <div class="world-lower-grid">
+            <div class="discovery-deck glass-panel">
+              <div class="deck-top">
+                <span class="section-tag">DAILY WORLD KNOWLEDGE</span>
+                <span class="mono deck-counter" id="discovery-counter">Fact #1 of 24</span>
+              </div>
+              <h3 class="deck-location" id="discovery-location">Queenstown, New Zealand</h3>
+              <span class="deck-category" id="discovery-category">Adventure &amp; Nature</span>
+              <p class="deck-fact" id="discovery-fact"></p>
+              <div class="deck-actions">
+                <button type="button" class="btn btn-primary" id="next-discovery-btn">
+                  Discover Another City (+5 XP)
+                </button>
+                <span class="muted-note">Facts explored: <strong id="discoveries-viewed">0</strong></span>
+              </div>
+            </div>
+
+            <div class="passport-panel glass-panel">
+              <div class="deck-top">
+                <span class="section-tag">2036 WORLD PASSPORT</span>
+                <span class="mono" id="passport-progress">0 / 12 Stamped</span>
+              </div>
+              <p class="passport-sub">
+                Open any country dossier above and stamp your passport to anchor your global vision.
+              </p>
+              <div class="passport-grid" id="passport-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: IQ & MIND GYM -->
+      <section class="section section-alt" id="mind-gym">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">COGNITIVE TRAINING ARENA</span>
+            <h2 class="section-title">IQ &amp; Mind Gym</h2>
+            <p class="section-lead">
+              Train sharp analytical reasoning, pattern recognition, working memory, and mental speed.
+              Every solved challenge raises your Mind Rank toward 2036 Mastermind.
+            </p>
+          </div>
+
+          <!-- STATS BAR -->
+          <div class="gym-stats glass-panel">
+            <div class="stat-box">
+              <span class="stat-label">Mind Rank</span>
+              <strong class="stat-val accent-text" id="gym-rank">Explorer</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Total Mind XP</span>
+              <strong class="stat-val mono" id="gym-xp">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Puzzles Solved</span>
+              <strong class="stat-val mono" id="gym-solved">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Best Memory Level</span>
+              <strong class="stat-val mono" id="gym-memory-best">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Best 60s Sprint</span>
+              <strong class="stat-val mono" id="gym-sprint-best">0</strong>
+            </div>
+          </div>
+
+          <!-- GYM TABS -->
+          <div class="gym-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-gym-tab="logic">Logic &amp; Deduction</button>
+            <button type="button" class="tab-btn" data-gym-tab="sequence">Number &amp; Pattern IQ</button>
+            <button type="button" class="tab-btn" data-gym-tab="memory">Visual Memory Matrix</button>
+            <button type="button" class="tab-btn" data-gym-tab="sprint">60s Agility Sprint</button>
+          </div>
+
+          <!-- TAB 1: LOGIC & DEDUCTION -->
+          <div class="gym-panel active glass-panel" id="tab-logic">
+            <div class="panel-controls">
+              <div class="difficulty-pills" id="logic-difficulty">
+                <button type="button" class="filter-btn active" data-diff="all">All (18)</button>
+                <button type="button" class="filter-btn" data-diff="easy">Easy (+20 XP)</button>
+                <button type="button" class="filter-btn" data-diff="medium">Medium (+30 XP)</button>
+                <button type="button" class="filter-btn" data-diff="hard">Hard (+45 XP)</button>
+              </div>
+              <div class="nav-arrows">
+                <button type="button" class="btn btn-sm btn-ghost" id="logic-prev">← Prev</button>
+                <span class="mono" id="logic-counter">1 / 18</span>
+                <button type="button" class="btn btn-sm btn-ghost" id="logic-next">Next →</button>
+              </div>
+            </div>
+
+            <div class="puzzle-card">
+              <div class="puzzle-meta">
+                <span class="badge" id="logic-diff-badge">EASY</span>
+                <span class="badge badge-solved hidden" id="logic-solved-badge">✓ SOLVED</span>
+              </div>
+              <h3 class="puzzle-title" id="logic-title"></h3>
+              <p class="puzzle-question" id="logic-question"></p>
+
+              <div class="options-grid" id="logic-options"></div>
+
+              <div class="puzzle-tools">
+                <button type="button" class="btn btn-sm btn-ghost" id="logic-hint-btn">Show Hint</button>
+              </div>
+              <div class="hint-box hidden" id="logic-hint-box"></div>
+              <div class="feedback-box hidden" id="logic-feedback-box"></div>
+            </div>
+          </div>
+
+          <!-- TAB 2: NUMBER & PATTERN SEQUENCES -->
+          <div class="gym-panel glass-panel" id="tab-sequence">
+            <div class="panel-controls">
+              <div class="nav-arrows">
+                <button type="button" class="btn btn-sm btn-ghost" id="seq-prev">← Prev</button>
+                <span class="mono" id="seq-counter">1 / 15</span>
+                <button type="button" class="btn btn-sm btn-ghost" id="seq-next">Next →</button>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary" id="seq-procedural-btn">
+                ✦ Infinite Random IQ Pattern
+              </button>
+            </div>
+
+            <div class="puzzle-card">
+              <div class="puzzle-meta">
+                <span class="badge" id="seq-diff-badge">EASY</span>
+                <span class="badge badge-solved hidden" id="seq-solved-badge">✓ SOLVED</span>
+              </div>
+              <p class="seq-prompt">Identify the mathematical rule and find the missing number:</p>
+              <div class="seq-display mono" id="seq-display">2, 6, 12, 20, 30, ?</div>
+
+              <div class="options-grid options-grid-4" id="seq-options"></div>
+
+              <div class="puzzle-tools">
+                <button type="button" class="btn btn-sm btn-ghost" id="seq-hint-btn">Show Hint</button>
+              </div>
+              <div class="hint-box hidden" id="seq-hint-box"></div>
+              <div class="feedback-box hidden" id="seq-feedback-box"></div>
+            </div>
+          </div>
+
+          <!-- TAB 3: VISUAL MEMORY MATRIX -->
+          <div class="gym-panel glass-panel" id="tab-memory">
+            <div class="memory-header">
+              <div>
+                <h3>Visual Spatial Memory Matrix</h3>
+                <p>Memorize the golden tiles while they illuminate, then click the exact pattern from memory.</p>
+              </div>
+              <div class="memory-hud">
+                <span class="hud-pill">Level <strong class="mono" id="mem-level">1</strong></span>
+                <span class="hud-pill">Lives <strong class="mono" id="mem-lives">♥♥♥</strong></span>
+              </div>
+            </div>
+
+            <div class="memory-status" id="mem-status">Press Start Matrix to begin Level 1.</div>
+            <div class="memory-board" id="mem-board" style="--grid-cols: 3"></div>
+            <div class="memory-actions">
+              <button type="button" class="btn btn-primary" id="mem-start-btn">Start Matrix</button>
+            </div>
+          </div>
+
+          <!-- TAB 4: 60-SECOND AGILITY SPRINT -->
+          <div class="gym-panel glass-panel" id="tab-sprint">
+            <div class="sprint-header">
+              <div>
+                <h3>60-Second Mental Agility Sprint</h3>
+                <p>Build rapid calculation accuracy and streak multipliers under gentle time pressure.</p>
+              </div>
+              <div class="sprint-hud">
+                <span class="hud-pill">Time <strong class="mono" id="sprint-time">60s</strong></span>
+                <span class="hud-pill">Score <strong class="mono" id="sprint-score">0</strong></span>
+                <span class="hud-pill">Streak <strong class="mono" id="sprint-streak">0x</strong></span>
+              </div>
+            </div>
+
+            <div class="sprint-arena">
+              <div class="sprint-question mono" id="sprint-question">Ready for a 60s Brain Sprint?</div>
+              <div class="options-grid options-grid-4" id="sprint-options"></div>
+              <div class="sprint-summary hidden" id="sprint-summary"></div>
+              <button type="button" class="btn btn-primary" id="sprint-start-btn">Start 60s Sprint</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: 10-YEAR MANIFESTATION STUDIO -->
+      <section class="section" id="manifestation">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">10-YEAR IDENTITY &amp; CLARITY</span>
+            <h2 class="section-title">2036 Manifestation Studio</h2>
+            <p class="section-lead">
+              Step mentally into the life you are constructing—visualize the roads, affirm your identity,
+              and lock one concrete action every day.
+            </p>
+          </div>
+
+          <div class="manifest-grid">
+            <!-- GUIDED 60S BREATHING & VISUALIZATION ORB -->
+            <div class="glass-panel ritual-panel">
+              <div class="deck-top">
+                <span class="section-tag">60-SECOND VISUALIZATION RITUAL</span>
+                <span class="mono" id="ritual-timer">60s</span>
+              </div>
+              <div class="orb-stage">
+                <div class="breathing-orb" id="breathing-orb">
+                  <span id="orb-phase">Ready</span>
+                </div>
+              </div>
+              <h3 class="ritual-step-title" id="ritual-step-title">Future-Self Immersion</h3>
+              <p class="ritual-cue" id="ritual-cue">
+                Press Start Ritual to breathe calmly and step vividly into your 2036 New Zealand &amp; Switzerland reality.
+              </p>
+              <div class="ritual-actions">
+                <button type="button" class="btn btn-primary" id="ritual-start-btn">Start 60s Ritual</button>
+                <button type="button" class="btn btn-ghost" id="ritual-affirm-btn">New Affirmation</button>
+              </div>
+              <blockquote class="affirmation-box" id="affirmation-box"></blockquote>
+            </div>
+
+            <!-- DAILY MANIFESTATION JOURNAL -->
+            <div class="glass-panel journal-panel">
+              <div class="deck-top">
+                <span class="section-tag">DAILY MANIFESTATION LOG</span>
+                <span class="mono">+20 XP per entry</span>
+              </div>
+              <form id="journal-form" class="journal-form">
+                <label class="field-label" for="journal-vision">
+                  Write as your 2036 self (or your strongest conviction today):
+                </label>
+                <textarea
+                  id="journal-vision"
+                  rows="3"
+                  placeholder="Example: I am building world-class software engineering mastery, sharp logic, and the freedom to travel New Zealand by camper van."
+                  required
+                ></textarea>
+
+                <label class="field-label" for="journal-action">
+                  One concrete action I will complete today toward 2036:
+                </label>
+                <input
+                  type="text"
+                  id="journal-action"
+                  placeholder="Example: Solve 3 hard Java/system problems and 2 IQ puzzles."
+                  required
+                />
+
+                <button type="submit" class="btn btn-primary">Lock Today's Manifestation (+20 XP)</button>
+              </form>
+
+              <div class="journal-list" id="journal-list"></div>
+            </div>
+          </div>
+
+          <!-- VISION BOARD MILESTONES + LETTER FROM 2036 -->
+          <div class="manifest-lower-grid">
+            <div class="glass-panel milestones-panel">
+              <div class="deck-top">
+                <span class="section-tag">2026 → 2036 ROADMAP MILESTONES</span>
+                <span class="mono" id="milestone-progress-text">0 / 7 Completed</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="milestone-progress-bar" style="width: 0%"></div>
+              </div>
+
+              <div class="milestone-list" id="milestone-list"></div>
+
+              <form id="milestone-form" class="milestone-add-form">
+                <input
+                  type="text"
+                  id="milestone-title-input"
+                  placeholder="Add a custom 2036 milestone (e.g., Drive the Swiss Furka Pass)..."
+                  required
+                />
+                <input type="text" id="milestone-year-input" value="2033" maxlength="4" aria-label="Target year" />
+                <button type="submit" class="btn btn-sm btn-primary">Add (+10 XP)</button>
+              </form>
+            </div>
+
+            <div class="glass-panel letter-panel">
+              <div class="deck-top">
+                <span class="section-tag">LETTER FROM YOUR 2036 SELF</span>
+                <div class="letter-btns">
+                  <button type="button" class="btn btn-sm btn-ghost" id="letter-reset-btn">Reset Default</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="letter-save-btn">Save Letter</button>
+                </div>
+              </div>
+              <textarea id="letter-editor" class="letter-editor" rows="13" aria-label="Letter from 2036"></textarea>
+              <p class="muted-note">Saved privately in your browser's local storage whenever you update it.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: FOCUS SANCTUARY & MOTIVATION VAULT -->
+      <section class="section section-alt" id="sanctuary">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">DEEP WORK &amp; RESILIENCE</span>
+            <h2 class="section-title">Focus Sanctuary &amp; Motivation Vault</h2>
+            <p class="section-lead">
+              Pair calm alpine soundscapes with distraction-free deep work blocks and timeless reminders
+              built for days when energy runs low.
+            </p>
+          </div>
+
+          <div class="sanctuary-grid">
+            <!-- FOCUS TIMER -->
+            <div class="glass-panel timer-panel">
+              <div class="deck-top">
+                <span class="section-tag">DEEP WORK TIMER</span>
+                <span class="mono">Sessions: <strong id="focus-sessions-count">0</strong></span>
+              </div>
+
+              <div class="timer-ring-wrap">
+                <svg class="timer-svg" viewBox="0 0 180 180" aria-hidden="true">
+                  <circle class="timer-bg" cx="90" cy="90" r="78" />
+                  <circle class="timer-fg" id="timer-ring-fg" cx="90" cy="90" r="78" />
+                </svg>
+                <div class="timer-display mono" id="timer-display">25:00</div>
+              </div>
+
+              <div class="timer-presets" id="timer-presets">
+                <button type="button" class="filter-btn active" data-mins="25">25m Focus</button>
+                <button type="button" class="filter-btn" data-mins="50">50m Deep</button>
+                <button type="button" class="filter-btn" data-mins="15">15m Sprint</button>
+                <button type="button" class="filter-btn" data-mins="5">5m Reset</button>
+              </div>
+
+              <div class="timer-actions">
+                <button type="button" class="btn btn-primary" id="timer-toggle-btn">Start Focus</button>
+                <button type="button" class="btn btn-ghost" id="timer-reset-btn">Reset</button>
+              </div>
+              <p class="muted-note">Complete a focus session to earn +30 Mind XP.</p>
+            </div>
+
+            <!-- SOUNDSCAPE SYNTHESIZER -->
+            <div class="glass-panel sound-panel">
+              <div class="deck-top">
+                <span class="section-tag">PURE WEB AUDIO SOUNDSCAPES</span>
+                <span class="mono" id="sound-status">Muted</span>
+              </div>
+              <p class="sound-intro">
+                Synthesized live inside your browser—zero external streaming needed. Put on headphones and enter flow state.
+              </p>
+
+              <div class="sound-cards" id="sound-cards">
+                <button type="button" class="sound-btn" data-sound="rain">
+                  <span class="sound-icon">🌧</span>
+                  <span>
+                    <strong>Lake Tekapo Rain</strong>
+                    <small>Soft pink-noise alpine rainfall</small>
+                  </span>
+                </button>
+                <button type="button" class="sound-btn" data-sound="wind">
+                  <span class="sound-icon">🌬</span>
+                  <span>
+                    <strong>Swiss Alpine Wind</strong>
+                    <small>Gentle mountain ridge breeze</small>
+                  </span>
+                </button>
+                <button type="button" class="sound-btn" data-sound="pad">
+                  <span class="sound-icon">✦</span>
+                  <span>
+                    <strong>Deep Focus Pad</strong>
+                    <small>Warm harmonic concentration tone</small>
+                  </span>
+                </button>
+              </div>
+
+              <div class="volume-row">
+                <label for="sound-volume">Volume</label>
+                <input type="range" id="sound-volume" min="0" max="1" step="0.05" value="0.35" />
+              </div>
+            </div>
+          </div>
+
+          <!-- MOTIVATION VAULT -->
+          <div class="vault-block">
+            <div class="vault-header">
+              <h3>Motivation Vault</h3>
+              <div class="filter-pills" id="quote-filters">
+                <button type="button" class="filter-btn active" data-qcat="all">All</button>
+                <button type="button" class="filter-btn" data-qcat="discipline">Discipline</button>
+                <button type="button" class="filter-btn" data-qcat="exploration">Exploration</button>
+                <button type="button" class="filter-btn" data-qcat="mastery">Mastery</button>
+                <button type="button" class="filter-btn" data-qcat="resilience">Resilience</button>
+              </div>
+            </div>
+            <div class="quotes-grid" id="quotes-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>HORIZON 2036</strong> — Built as your private 10-year gateway to global freedom, sharp intellect, and daily discipline.
+        </div>
+        <div class="footer-actions">
+          <button type="button" class="btn btn-sm btn-ghost" id="export-progress-btn">Export Progress JSON</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="reset-progress-btn">Reset Data</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- DESTINATION DOSSIER MODAL -->
+    <div class="modal-backdrop hidden" id="country-modal" role="dialog" aria-modal="true" aria-labelledby="modal-country-title">
+      <div class="modal-card glass-panel">
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close dossier">✕</button>
+        <div class="modal-banner" id="modal-banner"></div>
+        <div class="modal-body">
+          <div class="modal-top-meta">
+            <span class="mono" id="modal-coords"></span>
+            <span class="mono" id="modal-season"></span>
+          </div>
+          <h2 id="modal-country-title"></h2>
+          <p class="modal-tagline" id="modal-tagline"></p>
+
+          <div class="modal-actions-row">
+            <button type="button" class="btn btn-primary" id="modal-stamp-btn">Stamp My Passport (+25 XP)</button>
+            <button type="button" class="btn btn-ghost" id="modal-bucket-btn">Save to Bucket List</button>
+          </div>
+
+          <div class="modal-section">
+            <h4>Signature Cities &amp; Stops</h4>
+            <div class="city-chips" id="modal-cities"></div>
+          </div>
+
+          <div class="modal-section">
+            <h4>Camper Van &amp; Route Guide</h4>
+            <p id="modal-camper-guide"></p>
+          </div>
+
+          <div class="modal-two-col">
+            <div class="modal-section">
+              <h4>Surprising Country Facts</h4>
+              <ul class="dossier-list" id="modal-facts"></ul>
+            </div>
+            <div class="modal-section">
+              <h4>2036 Dream Itinerary</h4>
+              <ol class="dossier-list" id="modal-itinerary"></ol>
+            </div>
+          </div>
+
+          <div class="dream-callout" id="modal-dream-note"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  </body>
+</html>
