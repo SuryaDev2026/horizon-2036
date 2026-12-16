@@ -1,0 +1,335 @@
+/* ===== MY JOURNEY & LIVE TRACKER (HORIZON 2036) ===== */
+.journey-section {
+  position: relative;
+  padding: 5.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.journey-hud {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.j-hud-card {
+  padding: 1.1rem 1.25rem;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(12px);
+}
+
+.j-hud-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  margin-bottom: 0.35rem;
+}
+
+.j-hud-val {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #2dd4bf;
+}
+
+.dsa-counter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.dsa-step-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dsa-step-btn:hover {
+  border-color: #2dd4bf;
+}
+
+.timetable-strip {
+  padding: 1.1rem 1.25rem;
+  border-radius: 16px;
+  margin-bottom: 1.5rem;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(45, 212, 191, 0.2);
+}
+
+.timetable-strip-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #2dd4bf;
+  margin-bottom: 0.65rem;
+}
+
+.timetable-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tt-chip {
+  font-size: 0.78rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+}
+
+.tt-chip.focus {
+  color: #f8fafc;
+  border-color: rgba(45, 212, 191, 0.35);
+  background: rgba(45, 212, 191, 0.09);
+}
+
+.journey-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.j-subtab {
+  padding: 0.65rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.6);
+  color: #94a3b8;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.j-subtab:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.j-subtab.active {
+  color: #0b1120;
+  background: linear-gradient(135deg, #2dd4bf, #38bdf8);
+  border-color: transparent;
+}
+
+.j-panel {
+  display: none;
+}
+.j-panel.active {
+  display: block;
+}
+
+.j-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.j-controls-group {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.j-select {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+
+.j-sheet-wrap {
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(11, 17, 32, 0.88);
+}
+
+.j-sheet {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.j-sheet th,
+.j-sheet td {
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.j-sheet th {
+  background: #131c31;
+  color: #94a3b8;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+}
+
+.j-sheet th.today-col,
+.j-sheet td.today-col {
+  background: rgba(45, 212, 191, 0.12);
+}
+
+.j-sheet th.sticky-col,
+.j-sheet td.sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #0f172a;
+  text-align: left;
+  min-width: 230px;
+}
+
+.j-sheet th.sticky-col {
+  z-index: 3;
+}
+
+.j-subj-title {
+  display: block;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.j-subj-slot {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: #38bdf8;
+}
+
+.j-row-hrs {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  color: #4ade80;
+}
+
+.j-chk {
+  width: 19px;
+  height: 19px;
+  accent-color: #2dd4bf;
+  cursor: pointer;
+}
+
+.j-hours-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.j-hr-card {
+  padding: 1.15rem;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.j-hr-head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.j-hr-big {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #2dd4bf;
+}
+
+.j-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 0.65rem 0 0.4rem;
+  overflow: hidden;
+}
+
+.j-bar > div {
+  height: 100%;
+  background: linear-gradient(90deg, #2dd4bf, #38bdf8);
+}
+
+.j-hr-sub {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.j-mission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.j-mission-card {
+  padding: 1.2rem;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.j-mission-card.active {
+  border-color: rgba(45, 212, 191, 0.5);
+}
+
+.j-mission-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: #2dd4bf;
+}
+
+.j-mission-card h4 {
+  margin: 0.45rem 0 0.4rem;
+  color: #f8fafc;
+}
+
+.j-mission-card p {
+  font-size: 0.86rem;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.j-rules-box {
+  padding: 1.25rem 1.4rem;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.j-rules-box h4 {
+  margin-bottom: 0.75rem;
+  color: #f8fafc;
+}
+
+.j-rules-box ul {
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.j-rules-box strong {
+  color: #f8fafc;
+}
