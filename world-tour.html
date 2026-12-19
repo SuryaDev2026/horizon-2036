@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>World Tour — HORIZON 2036</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/themes.css" />
+    <script defer src="js/data/destinations.js"></script>
+    <script defer src="js/data/puzzles.js"></script>
+    <script defer src="js/data/motivation.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body data-theme="world-tour">
+    <header class="topbar" id="topbar">
+      <div class="container topbar-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">◈</span>
+          <span class="brand-text">HORIZON <span class="accent-text">2036</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html">Gateway</a>
+          <a href="world-tour.html" class="active-route">World Tour</a>
+          <a href="mind-gym.html">IQ Mind Gym</a>
+          <a href="manifestation.html">Manifestation</a>
+          <a href="sanctuary.html">Sanctuary</a>
+          <a href="journey.html">My Journey</a>
+          <a href="career-plan.html">Career Plan</a>
+        </nav>
+        <div class="topbar-badges">
+          <div class="hud-pill" title="Current Mind Rank and XP">
+            <span class="hud-label" id="nav-rank">Explorer</span>
+            <span class="hud-value mono" id="nav-xp">0 XP</span>
+          </div>
+          <div class="hud-pill hud-pill-teal" title="Stamped countries in your World Passport">
+            <span>Passport</span>
+            <span class="hud-value mono" id="nav-stamps">0/12</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <!-- SECTION 2: WORLD TOUR & CAMPER VAN ATLAS -->
+      <section class="section" id="world-tour">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">WORLD TOUR &amp; GLOBAL KNOWLEDGE</span>
+            <h2 class="section-title">The Open Road Across Continents</h2>
+            <p class="section-lead">
+              Visualize waking up in a camper van in New Zealand, gliding over Swiss alpine passes, and
+              learning remarkable facts about cities across our planet. Click any destination to open its full dossier.
+            </p>
+          </div>
+
+          <!-- FEATURED EXPEDITIONS: NEW ZEALAND & SWITZERLAND -->
+          <div class="featured-grid">
+            <article class="featured-card" data-open-country="new-zealand">
+              <div class="featured-media">
+                <img
+                  src="assets/images/hero-nz-camper.jpg"
+                  alt="Camper van beside Lake Tekapo in New Zealand"
+                  loading="lazy"
+                />
+                <span class="featured-pill">Signature Camper Van Loop</span>
+              </div>
+              <div class="featured-body">
+                <div class="featured-meta">🇳🇿 NEW ZEALAND • 44.00° S, 170.48° E</div>
+                <h3>South Island Camper Van Freedom</h3>
+                <p>
+                  Freedom-camp beside electric-turquoise Lake Tekapo, brew coffee under the Southern Alps,
+                  and drive into the misty granite cliffs of Milford Sound.
+                </p>
+                <div class="featured-footer">
+                  <span class="mono">Best: Nov – Mar</span>
+                  <button type="button" class="btn btn-sm btn-primary">Open Expedition Dossier</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="featured-card" data-open-country="switzerland">
+              <div class="featured-media">
+                <img
+                  src="assets/images/switzerland-alps.jpg"
+                  alt="Lauterbrunnen Valley and Swiss panoramic mountain train"
+                  loading="lazy"
+                />
+                <span class="featured-pill pill-teal">Alpine Grand Tour</span>
+              </div>
+              <div class="featured-body">
+                <div class="featured-meta">🇨🇭 SWITZERLAND • 46.59° N, 7.91° E</div>
+                <h3>Lauterbrunnen, Zermatt &amp; Alpine Passes</h3>
+                <p>
+                  Camp beneath 72 plunging valley waterfalls, cross dramatic stone viaducts by mountain rail,
+                  and watch sunrise paint the Matterhorn gold.
+                </p>
+                <div class="featured-footer">
+                  <span class="mono">Best: Jun – Sep</span>
+                  <button type="button" class="btn btn-sm btn-primary">Open Expedition Dossier</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- FILTER BAR -->
+          <div class="atlas-toolbar">
+            <div class="filter-pills" id="atlas-filters">
+              <button type="button" class="filter-btn active" data-filter="all">All 12 Countries</button>
+              <button type="button" class="filter-btn" data-filter="camper">Camper Van Routes</button>
+              <button type="button" class="filter-btn" data-filter="alpine">Alpine &amp; Fjords</button>
+              <button type="button" class="filter-btn" data-filter="culture">Culture &amp; Cities</button>
+              <button type="button" class="filter-btn" data-filter="bucket">My Bucket List</button>
+            </div>
+          </div>
+
+          <!-- 12-COUNTRY ATLAS GRID -->
+          <div class="atlas-grid" id="atlas-grid"></div>
+
+          <!-- DISCOVERY DECK + DIGITAL PASSPORT -->
+          <div class="world-lower-grid">
+            <div class="discovery-deck glass-panel">
+              <div class="deck-top">
+                <span class="section-tag">DAILY WORLD KNOWLEDGE</span>
+                <span class="mono deck-counter" id="discovery-counter">Fact #1 of 24</span>
+              </div>
+              <h3 class="deck-location" id="discovery-location">Queenstown, New Zealand</h3>
+              <span class="deck-category" id="discovery-category">Adventure &amp; Nature</span>
+              <p class="deck-fact" id="discovery-fact"></p>
+              <div class="deck-actions">
+                <button type="button" class="btn btn-primary" id="next-discovery-btn">
+                  Discover Another City (+5 XP)
+                </button>
+                <span class="muted-note">Facts explored: <strong id="discoveries-viewed">0</strong></span>
+              </div>
+            </div>
+
+            <div class="passport-panel glass-panel">
+              <div class="deck-top">
+                <span class="section-tag">2036 WORLD PASSPORT</span>
+                <span class="mono" id="passport-progress">0 / 12 Stamped</span>
+              </div>
+              <p class="passport-sub">
+                Open any country dossier above and stamp your passport to anchor your global vision.
+              </p>
+              <div class="passport-grid" id="passport-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>HORIZON 2036</strong> — Built as your private 10-year gateway to global freedom, sharp intellect, and daily discipline.
+        </div>
+        <div class="footer-actions">
+          <button type="button" class="btn btn-sm btn-ghost" id="export-progress-btn">Export Progress JSON</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="reset-progress-btn">Reset Data</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- DESTINATION DOSSIER MODAL -->
+    <div class="modal-backdrop hidden" id="country-modal" role="dialog" aria-modal="true" aria-labelledby="modal-country-title">
+      <div class="modal-card glass-panel">
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close dossier">✕</button>
+        <div class="modal-banner" id="modal-banner"></div>
+        <div class="modal-body">
+          <div class="modal-top-meta">
+            <span class="mono" id="modal-coords"></span>
+            <span class="mono" id="modal-season"></span>
+          </div>
+          <h2 id="modal-country-title"></h2>
+          <p class="modal-tagline" id="modal-tagline"></p>
+
+          <div class="modal-actions-row">
+            <button type="button" class="btn btn-primary" id="modal-stamp-btn">Stamp My Passport (+25 XP)</button>
+            <button type="button" class="btn btn-ghost" id="modal-bucket-btn">Save to Bucket List</button>
+          </div>
+
+          <div class="modal-section">
+            <h4>Signature Cities &amp; Stops</h4>
+            <div class="city-chips" id="modal-cities"></div>
+          </div>
+
+          <div class="modal-section">
+            <h4>Camper Van &amp; Route Guide</h4>
+            <p id="modal-camper-guide"></p>
+          </div>
+
+          <div class="modal-two-col">
+            <div class="modal-section">
+              <h4>Surprising Country Facts</h4>
+              <ul class="dossier-list" id="modal-facts"></ul>
+            </div>
+            <div class="modal-section">
+              <h4>2036 Dream Itinerary</h4>
+              <ol class="dossier-list" id="modal-itinerary"></ol>
+            </div>
+          </div>
+
+          <div class="dream-callout" id="modal-dream-note"></div>
+        </div>
+      </div>
+    </div>
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  </body>
+</html>

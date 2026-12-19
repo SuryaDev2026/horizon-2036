@@ -52,25 +52,30 @@
     $("cd-seconds").textContent = String(seconds).padStart(2, "0");
   }
 
+  function setText(id, val) {
+    const el = $(id);
+    if (el) el.textContent = val;
+  }
+
   function refreshHUD() {
     const state = Store.getState();
     const rank = Store.getRank();
     const stampsCount = state.stampedCountries.length;
     const totalCountries = Data.destinations.length;
 
-    $("nav-rank").textContent = rank;
-    $("nav-xp").textContent = `${state.xp} XP`;
-    $("nav-stamps").textContent = `${stampsCount}/${totalCountries}`;
+    setText("nav-rank", rank);
+    setText("nav-xp", `${state.xp} XP`);
+    setText("nav-stamps", `${stampsCount}/${totalCountries}`);
 
-    $("streak-count").textContent = String(state.streak);
-    $("gym-rank").textContent = rank;
-    $("gym-xp").textContent = String(state.xp);
-    $("gym-solved").textContent = String(state.solvedPuzzles.length);
-    $("gym-memory-best").textContent = String(state.bestMemoryLevel);
-    $("gym-sprint-best").textContent = String(state.bestSprintScore);
-    $("discoveries-viewed").textContent = String(state.discoveriesViewed);
-    $("passport-progress").textContent = `${stampsCount} / ${totalCountries} Stamped`;
-    $("focus-sessions-count").textContent = String(state.focusSessions);
+    setText("streak-count", String(state.streak));
+    setText("gym-rank", rank);
+    setText("gym-xp", String(state.xp));
+    setText("gym-solved", String(state.solvedPuzzles.length));
+    setText("gym-memory-best", String(state.bestMemoryLevel));
+    setText("gym-sprint-best", String(state.bestSprintScore));
+    setText("discoveries-viewed", String(state.discoveriesViewed));
+    setText("passport-progress", `${stampsCount} / ${totalCountries} Stamped`);
+    setText("focus-sessions-count", String(state.focusSessions));
 
     document.querySelectorAll(".pillar-card").forEach((card) => {
       const key = card.dataset.pillar;
@@ -1069,16 +1074,17 @@
      BOOT
   ------------------------------------------------------------- */
   document.addEventListener("DOMContentLoaded", () => {
-    updateGreeting();
-    updateCountdown();
-    window.setInterval(updateCountdown, 1000);
-
-    initPillarsAndSpark();
-    initWorldTour();
-    initMindGym();
-    initManifestationStudio();
-    initSanctuary();
-    initFooterControls();
+    if ($("hero-greeting")) {
+      updateGreeting();
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+      initPillarsAndSpark();
+    }
+    if ($("atlas-grid")) initWorldTour();
+    if ($("gym-rank")) initMindGym();
+    if (document.getElementById("manifestation")) initManifestationStudio();
+    if ($("quotes-grid")) initSanctuary();
+    if ($("export-progress-btn")) initFooterControls();
     refreshHUD();
   });
 })();

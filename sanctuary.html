@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sanctuary — HORIZON 2036</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/themes.css" />
+    <script defer src="js/data/destinations.js"></script>
+    <script defer src="js/data/puzzles.js"></script>
+    <script defer src="js/data/motivation.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body data-theme="sanctuary">
+    <header class="topbar" id="topbar">
+      <div class="container topbar-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">◈</span>
+          <span class="brand-text">HORIZON <span class="accent-text">2036</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html">Gateway</a>
+          <a href="world-tour.html">World Tour</a>
+          <a href="mind-gym.html">IQ Mind Gym</a>
+          <a href="manifestation.html">Manifestation</a>
+          <a href="sanctuary.html" class="active-route">Sanctuary</a>
+          <a href="journey.html">My Journey</a>
+          <a href="career-plan.html">Career Plan</a>
+        </nav>
+        <div class="topbar-badges">
+          <div class="hud-pill" title="Current Mind Rank and XP">
+            <span class="hud-label" id="nav-rank">Explorer</span>
+            <span class="hud-value mono" id="nav-xp">0 XP</span>
+          </div>
+          <div class="hud-pill hud-pill-teal" title="Stamped countries in your World Passport">
+            <span>Passport</span>
+            <span class="hud-value mono" id="nav-stamps">0/12</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <!-- SECTION 5: FOCUS SANCTUARY & MOTIVATION VAULT -->
+      <section class="section section-alt" id="sanctuary">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">DEEP WORK &amp; RESILIENCE</span>
+            <h2 class="section-title">Focus Sanctuary &amp; Motivation Vault</h2>
+            <p class="section-lead">
+              Pair calm alpine soundscapes with distraction-free deep work blocks and timeless reminders
+              built for days when energy runs low.
+            </p>
+          </div>
+
+          <div class="sanctuary-grid">
+            <!-- FOCUS TIMER -->
+            <div class="glass-panel timer-panel">
+              <div class="deck-top">
+                <span class="section-tag">DEEP WORK TIMER</span>
+                <span class="mono">Sessions: <strong id="focus-sessions-count">0</strong></span>
+              </div>
+
+              <div class="timer-ring-wrap">
+                <svg class="timer-svg" viewBox="0 0 180 180" aria-hidden="true">
+                  <circle class="timer-bg" cx="90" cy="90" r="78" />
+                  <circle class="timer-fg" id="timer-ring-fg" cx="90" cy="90" r="78" />
+                </svg>
+                <div class="timer-display mono" id="timer-display">25:00</div>
+              </div>
+
+              <div class="timer-presets" id="timer-presets">
+                <button type="button" class="filter-btn active" data-mins="25">25m Focus</button>
+                <button type="button" class="filter-btn" data-mins="50">50m Deep</button>
+                <button type="button" class="filter-btn" data-mins="15">15m Sprint</button>
+                <button type="button" class="filter-btn" data-mins="5">5m Reset</button>
+              </div>
+
+              <div class="timer-actions">
+                <button type="button" class="btn btn-primary" id="timer-toggle-btn">Start Focus</button>
+                <button type="button" class="btn btn-ghost" id="timer-reset-btn">Reset</button>
+              </div>
+              <p class="muted-note">Complete a focus session to earn +30 Mind XP.</p>
+            </div>
+
+            <!-- SOUNDSCAPE SYNTHESIZER -->
+            <div class="glass-panel sound-panel">
+              <div class="deck-top">
+                <span class="section-tag">PURE WEB AUDIO SOUNDSCAPES</span>
+                <span class="mono" id="sound-status">Muted</span>
+              </div>
+              <p class="sound-intro">
+                Synthesized live inside your browser—zero external streaming needed. Put on headphones and enter flow state.
+              </p>
+
+              <div class="sound-cards" id="sound-cards">
+                <button type="button" class="sound-btn" data-sound="rain">
+                  <span class="sound-icon">🌧</span>
+                  <span>
+                    <strong>Lake Tekapo Rain</strong>
+                    <small>Soft pink-noise alpine rainfall</small>
+                  </span>
+                </button>
+                <button type="button" class="sound-btn" data-sound="wind">
+                  <span class="sound-icon">🌬</span>
+                  <span>
+                    <strong>Swiss Alpine Wind</strong>
+                    <small>Gentle mountain ridge breeze</small>
+                  </span>
+                </button>
+                <button type="button" class="sound-btn" data-sound="pad">
+                  <span class="sound-icon">✦</span>
+                  <span>
+                    <strong>Deep Focus Pad</strong>
+                    <small>Warm harmonic concentration tone</small>
+                  </span>
+                </button>
+              </div>
+
+              <div class="volume-row">
+                <label for="sound-volume">Volume</label>
+                <input type="range" id="sound-volume" min="0" max="1" step="0.05" value="0.35" />
+              </div>
+            </div>
+          </div>
+
+          <!-- MOTIVATION VAULT -->
+          <div class="vault-block">
+            <div class="vault-header">
+              <h3>Motivation Vault</h3>
+              <div class="filter-pills" id="quote-filters">
+                <button type="button" class="filter-btn active" data-qcat="all">All</button>
+                <button type="button" class="filter-btn" data-qcat="discipline">Discipline</button>
+                <button type="button" class="filter-btn" data-qcat="exploration">Exploration</button>
+                <button type="button" class="filter-btn" data-qcat="mastery">Mastery</button>
+                <button type="button" class="filter-btn" data-qcat="resilience">Resilience</button>
+              </div>
+            </div>
+            <div class="quotes-grid" id="quotes-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>HORIZON 2036</strong> — Built as your private 10-year gateway to global freedom, sharp intellect, and daily discipline.
+        </div>
+        <div class="footer-actions">
+          <button type="button" class="btn btn-sm btn-ghost" id="export-progress-btn">Export Progress JSON</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="reset-progress-btn">Reset Data</button>
+        </div>
+      </div>
+    </footer>
+
+    
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  </body>
+</html>

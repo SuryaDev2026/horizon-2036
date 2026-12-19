@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IQ Mind Gym — HORIZON 2036</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/themes.css" />
+    <script defer src="js/data/destinations.js"></script>
+    <script defer src="js/data/puzzles.js"></script>
+    <script defer src="js/data/motivation.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body data-theme="mind-gym">
+    <header class="topbar" id="topbar">
+      <div class="container topbar-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">◈</span>
+          <span class="brand-text">HORIZON <span class="accent-text">2036</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html">Gateway</a>
+          <a href="world-tour.html">World Tour</a>
+          <a href="mind-gym.html" class="active-route">IQ Mind Gym</a>
+          <a href="manifestation.html">Manifestation</a>
+          <a href="sanctuary.html">Sanctuary</a>
+          <a href="journey.html">My Journey</a>
+          <a href="career-plan.html">Career Plan</a>
+        </nav>
+        <div class="topbar-badges">
+          <div class="hud-pill" title="Current Mind Rank and XP">
+            <span class="hud-label" id="nav-rank">Explorer</span>
+            <span class="hud-value mono" id="nav-xp">0 XP</span>
+          </div>
+          <div class="hud-pill hud-pill-teal" title="Stamped countries in your World Passport">
+            <span>Passport</span>
+            <span class="hud-value mono" id="nav-stamps">0/12</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <!-- SECTION 3: IQ & MIND GYM -->
+      <section class="section section-alt" id="mind-gym">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">COGNITIVE TRAINING ARENA</span>
+            <h2 class="section-title">IQ &amp; Mind Gym</h2>
+            <p class="section-lead">
+              Train sharp analytical reasoning, pattern recognition, working memory, and mental speed.
+              Every solved challenge raises your Mind Rank toward 2036 Mastermind.
+            </p>
+          </div>
+
+          <!-- STATS BAR -->
+          <div class="gym-stats glass-panel">
+            <div class="stat-box">
+              <span class="stat-label">Mind Rank</span>
+              <strong class="stat-val accent-text" id="gym-rank">Explorer</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Total Mind XP</span>
+              <strong class="stat-val mono" id="gym-xp">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Puzzles Solved</span>
+              <strong class="stat-val mono" id="gym-solved">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Best Memory Level</span>
+              <strong class="stat-val mono" id="gym-memory-best">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Best 60s Sprint</span>
+              <strong class="stat-val mono" id="gym-sprint-best">0</strong>
+            </div>
+          </div>
+
+          <!-- GYM TABS -->
+          <div class="gym-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-gym-tab="logic">Logic &amp; Deduction</button>
+            <button type="button" class="tab-btn" data-gym-tab="sequence">Number &amp; Pattern IQ</button>
+            <button type="button" class="tab-btn" data-gym-tab="memory">Visual Memory Matrix</button>
+            <button type="button" class="tab-btn" data-gym-tab="sprint">60s Agility Sprint</button>
+          </div>
+
+          <!-- TAB 1: LOGIC & DEDUCTION -->
+          <div class="gym-panel active glass-panel" id="tab-logic">
+            <div class="panel-controls">
+              <div class="difficulty-pills" id="logic-difficulty">
+                <button type="button" class="filter-btn active" data-diff="all">All (18)</button>
+                <button type="button" class="filter-btn" data-diff="easy">Easy (+20 XP)</button>
+                <button type="button" class="filter-btn" data-diff="medium">Medium (+30 XP)</button>
+                <button type="button" class="filter-btn" data-diff="hard">Hard (+45 XP)</button>
+              </div>
+              <div class="nav-arrows">
+                <button type="button" class="btn btn-sm btn-ghost" id="logic-prev">← Prev</button>
+                <span class="mono" id="logic-counter">1 / 18</span>
+                <button type="button" class="btn btn-sm btn-ghost" id="logic-next">Next →</button>
+              </div>
+            </div>
+
+            <div class="puzzle-card">
+              <div class="puzzle-meta">
+                <span class="badge" id="logic-diff-badge">EASY</span>
+                <span class="badge badge-solved hidden" id="logic-solved-badge">✓ SOLVED</span>
+              </div>
+              <h3 class="puzzle-title" id="logic-title"></h3>
+              <p class="puzzle-question" id="logic-question"></p>
+
+              <div class="options-grid" id="logic-options"></div>
+
+              <div class="puzzle-tools">
+                <button type="button" class="btn btn-sm btn-ghost" id="logic-hint-btn">Show Hint</button>
+              </div>
+              <div class="hint-box hidden" id="logic-hint-box"></div>
+              <div class="feedback-box hidden" id="logic-feedback-box"></div>
+            </div>
+          </div>
+
+          <!-- TAB 2: NUMBER & PATTERN SEQUENCES -->
+          <div class="gym-panel glass-panel" id="tab-sequence">
+            <div class="panel-controls">
+              <div class="nav-arrows">
+                <button type="button" class="btn btn-sm btn-ghost" id="seq-prev">← Prev</button>
+                <span class="mono" id="seq-counter">1 / 15</span>
+                <button type="button" class="btn btn-sm btn-ghost" id="seq-next">Next →</button>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary" id="seq-procedural-btn">
+                ✦ Infinite Random IQ Pattern
+              </button>
+            </div>
+
+            <div class="puzzle-card">
+              <div class="puzzle-meta">
+                <span class="badge" id="seq-diff-badge">EASY</span>
+                <span class="badge badge-solved hidden" id="seq-solved-badge">✓ SOLVED</span>
+              </div>
+              <p class="seq-prompt">Identify the mathematical rule and find the missing number:</p>
+              <div class="seq-display mono" id="seq-display">2, 6, 12, 20, 30, ?</div>
+
+              <div class="options-grid options-grid-4" id="seq-options"></div>
+
+              <div class="puzzle-tools">
+                <button type="button" class="btn btn-sm btn-ghost" id="seq-hint-btn">Show Hint</button>
+              </div>
+              <div class="hint-box hidden" id="seq-hint-box"></div>
+              <div class="feedback-box hidden" id="seq-feedback-box"></div>
+            </div>
+          </div>
+
+          <!-- TAB 3: VISUAL MEMORY MATRIX -->
+          <div class="gym-panel glass-panel" id="tab-memory">
+            <div class="memory-header">
+              <div>
+                <h3>Visual Spatial Memory Matrix</h3>
+                <p>Memorize the golden tiles while they illuminate, then click the exact pattern from memory.</p>
+              </div>
+              <div class="memory-hud">
+                <span class="hud-pill">Level <strong class="mono" id="mem-level">1</strong></span>
+                <span class="hud-pill">Lives <strong class="mono" id="mem-lives">♥♥♥</strong></span>
+              </div>
+            </div>
+
+            <div class="memory-status" id="mem-status">Press Start Matrix to begin Level 1.</div>
+            <div class="memory-board" id="mem-board" style="--grid-cols: 3"></div>
+            <div class="memory-actions">
+              <button type="button" class="btn btn-primary" id="mem-start-btn">Start Matrix</button>
+            </div>
+          </div>
+
+          <!-- TAB 4: 60-SECOND AGILITY SPRINT -->
+          <div class="gym-panel glass-panel" id="tab-sprint">
+            <div class="sprint-header">
+              <div>
+                <h3>60-Second Mental Agility Sprint</h3>
+                <p>Build rapid calculation accuracy and streak multipliers under gentle time pressure.</p>
+              </div>
+              <div class="sprint-hud">
+                <span class="hud-pill">Time <strong class="mono" id="sprint-time">60s</strong></span>
+                <span class="hud-pill">Score <strong class="mono" id="sprint-score">0</strong></span>
+                <span class="hud-pill">Streak <strong class="mono" id="sprint-streak">0x</strong></span>
+              </div>
+            </div>
+
+            <div class="sprint-arena">
+              <div class="sprint-question mono" id="sprint-question">Ready for a 60s Brain Sprint?</div>
+              <div class="options-grid options-grid-4" id="sprint-options"></div>
+              <div class="sprint-summary hidden" id="sprint-summary"></div>
+              <button type="button" class="btn btn-primary" id="sprint-start-btn">Start 60s Sprint</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>HORIZON 2036</strong> — Built as your private 10-year gateway to global freedom, sharp intellect, and daily discipline.
+        </div>
+        <div class="footer-actions">
+          <button type="button" class="btn btn-sm btn-ghost" id="export-progress-btn">Export Progress JSON</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="reset-progress-btn">Reset Data</button>
+        </div>
+      </div>
+    </footer>
+
+    
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  </body>
+</html>

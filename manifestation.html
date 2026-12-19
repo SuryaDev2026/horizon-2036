@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manifestation — HORIZON 2036</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/themes.css" />
+    <script defer src="js/data/destinations.js"></script>
+    <script defer src="js/data/puzzles.js"></script>
+    <script defer src="js/data/motivation.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body data-theme="manifestation">
+    <header class="topbar" id="topbar">
+      <div class="container topbar-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">◈</span>
+          <span class="brand-text">HORIZON <span class="accent-text">2036</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html">Gateway</a>
+          <a href="world-tour.html">World Tour</a>
+          <a href="mind-gym.html">IQ Mind Gym</a>
+          <a href="manifestation.html" class="active-route">Manifestation</a>
+          <a href="sanctuary.html">Sanctuary</a>
+          <a href="journey.html">My Journey</a>
+          <a href="career-plan.html">Career Plan</a>
+        </nav>
+        <div class="topbar-badges">
+          <div class="hud-pill" title="Current Mind Rank and XP">
+            <span class="hud-label" id="nav-rank">Explorer</span>
+            <span class="hud-value mono" id="nav-xp">0 XP</span>
+          </div>
+          <div class="hud-pill hud-pill-teal" title="Stamped countries in your World Passport">
+            <span>Passport</span>
+            <span class="hud-value mono" id="nav-stamps">0/12</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <!-- SECTION 4: 10-YEAR MANIFESTATION STUDIO -->
+      <section class="section" id="manifestation">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">10-YEAR IDENTITY &amp; CLARITY</span>
+            <h2 class="section-title">2036 Manifestation Studio</h2>
+            <p class="section-lead">
+              Step mentally into the life you are constructing—visualize the roads, affirm your identity,
+              and lock one concrete action every day.
+            </p>
+          </div>
+
+          <div class="manifest-grid">
+            <!-- GUIDED 60S BREATHING & VISUALIZATION ORB -->
+            <div class="glass-panel ritual-panel">
+              <div class="deck-top">
+                <span class="section-tag">60-SECOND VISUALIZATION RITUAL</span>
+                <span class="mono" id="ritual-timer">60s</span>
+              </div>
+              <div class="orb-stage">
+                <div class="breathing-orb" id="breathing-orb">
+                  <span id="orb-phase">Ready</span>
+                </div>
+              </div>
+              <h3 class="ritual-step-title" id="ritual-step-title">Future-Self Immersion</h3>
+              <p class="ritual-cue" id="ritual-cue">
+                Press Start Ritual to breathe calmly and step vividly into your 2036 New Zealand &amp; Switzerland reality.
+              </p>
+              <div class="ritual-actions">
+                <button type="button" class="btn btn-primary" id="ritual-start-btn">Start 60s Ritual</button>
+                <button type="button" class="btn btn-ghost" id="ritual-affirm-btn">New Affirmation</button>
+              </div>
+              <blockquote class="affirmation-box" id="affirmation-box"></blockquote>
+            </div>
+
+            <!-- DAILY MANIFESTATION JOURNAL -->
+            <div class="glass-panel journal-panel">
+              <div class="deck-top">
+                <span class="section-tag">DAILY MANIFESTATION LOG</span>
+                <span class="mono">+20 XP per entry</span>
+              </div>
+              <form id="journal-form" class="journal-form">
+                <label class="field-label" for="journal-vision">
+                  Write as your 2036 self (or your strongest conviction today):
+                </label>
+                <textarea
+                  id="journal-vision"
+                  rows="3"
+                  placeholder="Example: I am building world-class software engineering mastery, sharp logic, and the freedom to travel New Zealand by camper van."
+                  required
+                ></textarea>
+
+                <label class="field-label" for="journal-action">
+                  One concrete action I will complete today toward 2036:
+                </label>
+                <input
+                  type="text"
+                  id="journal-action"
+                  placeholder="Example: Solve 3 hard Java/system problems and 2 IQ puzzles."
+                  required
+                />
+
+                <button type="submit" class="btn btn-primary">Lock Today's Manifestation (+20 XP)</button>
+              </form>
+
+              <div class="journal-list" id="journal-list"></div>
+            </div>
+          </div>
+
+          <!-- VISION BOARD MILESTONES + LETTER FROM 2036 -->
+          <div class="manifest-lower-grid">
+            <div class="glass-panel milestones-panel">
+              <div class="deck-top">
+                <span class="section-tag">2026 → 2036 ROADMAP MILESTONES</span>
+                <span class="mono" id="milestone-progress-text">0 / 7 Completed</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="milestone-progress-bar" style="width: 0%"></div>
+              </div>
+
+              <div class="milestone-list" id="milestone-list"></div>
+
+              <form id="milestone-form" class="milestone-add-form">
+                <input
+                  type="text"
+                  id="milestone-title-input"
+                  placeholder="Add a custom 2036 milestone (e.g., Drive the Swiss Furka Pass)..."
+                  required
+                />
+                <input type="text" id="milestone-year-input" value="2033" maxlength="4" aria-label="Target year" />
+                <button type="submit" class="btn btn-sm btn-primary">Add (+10 XP)</button>
+              </form>
+            </div>
+
+            <div class="glass-panel letter-panel">
+              <div class="deck-top">
+                <span class="section-tag">LETTER FROM YOUR 2036 SELF</span>
+                <div class="letter-btns">
+                  <button type="button" class="btn btn-sm btn-ghost" id="letter-reset-btn">Reset Default</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="letter-save-btn">Save Letter</button>
+                </div>
+              </div>
+              <textarea id="letter-editor" class="letter-editor" rows="13" aria-label="Letter from 2036"></textarea>
+              <p class="muted-note">Saved privately in your browser's local storage whenever you update it.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>HORIZON 2036</strong> — Built as your private 10-year gateway to global freedom, sharp intellect, and daily discipline.
+        </div>
+        <div class="footer-actions">
+          <button type="button" class="btn btn-sm btn-ghost" id="export-progress-btn">Export Progress JSON</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="reset-progress-btn">Reset Data</button>
+        </div>
+      </div>
+    </footer>
+
+    
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  </body>
+</html>
