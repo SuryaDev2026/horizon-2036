@@ -5,10 +5,9 @@
   const DSA_KEY = "horizon2036_dsa_count_v1";
 
   const SUBJECTS = [
-    { id: "dsa", name: "DSA", slot: "6:00 – 9:00 AM", hours: 3.0 },
-    { id: "ai", name: "AI Engineering", slot: "10:00 – 11:45 AM", hours: 2.0 },
-    { id: "java", name: "Java / Spring Boot", slot: "12:15 – 5:00 PM", hours: 4.75 },
-    { id: "exercise", name: "Exercise", slot: "6:00 – 9:00 PM", hours: 2.0 },
+    { id: "dsa", name: "DSA", slot: "7:00 – 10:00 AM", hours: 2.75 },
+    { id: "ai", name: "AI Engineering", slot: "10:00 AM – 12:00 PM", hours: 2.0 },
+    { id: "java", name: "Java / Spring Boot", slot: "1:00 – 6:00 PM", hours: 4.75 },
     { id: "sd", name: "System Design / Core", slot: "9:00 – 10:00 PM", hours: 1.0 },
     { id: "revision", name: "Revision", slot: "10:00 – 11:00 PM", hours: 1.0 },
   ];
