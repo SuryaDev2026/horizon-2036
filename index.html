@@ -11,16 +11,12 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles/main.css" />
-    <link rel="stylesheet" href="styles/journey.css" />
-    <link rel="stylesheet" href="styles/career-plan.css" />
     <script defer src="js/data/destinations.js"></script>
     <script defer src="js/data/puzzles.js"></script>
     <script defer src="js/data/motivation.js"></script>
     <script defer src="js/storage.js"></script>
     <script defer src="js/audio.js"></script>
     <script defer src="js/app.js"></script>
-    <script defer src="js/journey.js"></script>
-    <script defer src="js/career-plan.js"></script>
   </head>
   <body>
     <header class="topbar" id="topbar">
@@ -35,8 +31,8 @@
           <a href="#mind-gym">IQ Mind Gym</a>
           <a href="#manifestation">Manifestation</a>
           <a href="#sanctuary">Sanctuary</a>
-          <a href="#journey-tracker">My Journey</a>
-          <a href="#career-action-plan">Career Plan</a>
+          <a href="journey.html">My Journey</a>
+          <a href="career-plan.html">Career Plan</a>
         </nav>
         <div class="topbar-badges">
           <div class="hud-pill" title="Current Mind Rank and XP">
@@ -81,7 +77,7 @@
             <a href="#mind-gym" class="btn btn-primary">Train Your IQ Now</a>
             <a href="#world-tour" class="btn btn-glass">Explore World Tour</a>
             <a href="#manifestation" class="btn btn-ghost">Enter 2036 Manifestation</a>
-            <a href="#journey-tracker" class="btn btn-glass">My Journey Tracker</a>
+            <a href="journey.html" class="btn btn-glass">My Journey Tracker</a>
           </div>
 
           <!-- LIVE 10-YEAR COUNTDOWN -->
@@ -634,322 +630,6 @@
               </div>
             </div>
             <div class="quotes-grid" id="quotes-grid"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 6: MY JOURNEY & LIVE TRACKER (DEC 16, 2026 - JUL 31, 2027) -->
-      <section class="section journey-section" id="journey-tracker">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-eyebrow">ROAD TO AUGUST 2027 • GOOGLE SDE-1</span>
-            <h2 class="section-title">My Journey &amp; Live Sheet Tracker</h2>
-            <p class="section-subtitle">
-              16 Dec 2026 → 31 Jul 2027 (228 Days). Tick each completed block to log hours automatically in real time.
-            </p>
-          </div>
-
-          <!-- LIVE JOURNEY HUD -->
-          <div class="journey-hud">
-            <div class="j-hud-card">
-              <span class="j-hud-label">Days Left to 31 Jul 2027</span>
-              <span class="j-hud-val" id="j-days-left">227</span>
-            </div>
-            <div class="j-hud-card">
-              <span class="j-hud-label">Total Hours Logged</span>
-              <span class="j-hud-val" id="j-total-hours">0.0h</span>
-            </div>
-            <div class="j-hud-card">
-              <span class="j-hud-label">Journey Streak</span>
-              <span class="j-hud-val" id="j-streak">0d</span>
-            </div>
-            <div class="j-hud-card">
-              <span class="j-hud-label">DSA Problems Solved</span>
-              <div class="dsa-counter-row">
-                <button type="button" class="dsa-step-btn" id="j-dsa-minus">-</button>
-                <span class="j-hud-val" id="j-dsa-val">0</span>
-                <button type="button" class="dsa-step-btn" id="j-dsa-plus">+</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- DAILY TIMETABLE BLUEPRINT -->
-          <div class="timetable-strip">
-            <div class="timetable-strip-title">Daily Timetable Blueprint</div>
-            <div class="timetable-chips">
-              <span class="tt-chip"><b>5–6 AM</b> Workout 1</span>
-              <span class="tt-chip"><b>6–7 AM</b> Fresh + Bath</span>
-              <span class="tt-chip focus"><b>7–10 AM</b> DSA (3h)</span>
-              <span class="tt-chip focus"><b>10 AM–12 PM</b> AI Eng (2h)</span>
-              <span class="tt-chip"><b>12–1 PM</b> Break / Rest</span>
-              <span class="tt-chip focus"><b>1–6 PM</b> Java / Spring Boot (5h)</span>
-              <span class="tt-chip"><b>6–9 PM</b> Exercise + Dinner</span>
-              <span class="tt-chip focus"><b>9–10 PM</b> SD / Core (1h)</span>
-              <span class="tt-chip focus"><b>10–11 PM</b> Revision (1h)</span>
-            </div>
-          </div>
-
-          <!-- SUB-TABS -->
-          <div class="journey-subtabs">
-            <button type="button" class="j-subtab active" data-jtab="sheet">📊 Live Sheet (Dec '26 – Jul '27)</button>
-            <button type="button" class="j-subtab" data-jtab="hours">⏱️ Hours &amp; Analytics Sheet</button>
-            <button type="button" class="j-subtab" data-jtab="mission">🎯 Aug 2027 Mission &amp; Rules</button>
-          </div>
-
-          <!-- SUB-PANEL 1: LIVE EXCEL SHEET -->
-          <div class="j-panel active" id="j-panel-sheet">
-            <div class="j-controls">
-              <div class="j-controls-group">
-                <label for="j-month-filter">View:</label>
-                <select id="j-month-filter" class="j-select">
-                  <option value="week">Current 7 Days</option>
-                  <option value="2026-12">December 2026 (16–31)</option>
-                  <option value="2027-01">January 2027</option>
-                  <option value="2027-02">February 2027</option>
-                  <option value="2027-03">March 2027</option>
-                  <option value="2027-04">April 2027</option>
-                  <option value="2027-05">May 2027</option>
-                  <option value="2027-06">June 2027</option>
-                  <option value="2027-07">July 2027 (1–31)</option>
-                  <option value="all">All 228 Days (Full Sheet)</option>
-                </select>
-                <button type="button" class="btn btn-sm btn-ghost" id="j-jump-today">Jump to Today</button>
-              </div>
-              <div class="j-controls-group">
-                <button type="button" class="btn btn-sm btn-ghost" id="j-export-csv">⬇ Export Excel (.csv)</button>
-              </div>
-            </div>
-
-            <div class="j-sheet-wrap">
-              <table class="j-sheet">
-                <thead id="j-sheet-head"></thead>
-                <tbody id="j-sheet-body"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- SUB-PANEL 2: HOURS & ANALYTICS SHEET -->
-          <div class="j-panel" id="j-panel-hours">
-            <div class="j-hours-grid" id="j-hours-grid"></div>
-            <div class="j-sheet-wrap">
-              <table class="j-sheet">
-                <thead>
-                  <tr>
-                    <th>Month</th>
-                    <th>DSA</th>
-                    <th>AI Eng</th>
-                    <th>Java / Spring Boot</th>
-                    <th>SD / Core</th>
-                    <th>Revision</th>
-                    <th>Total Hours</th>
-                  </tr>
-                </thead>
-                <tbody id="j-monthly-body"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- SUB-PANEL 3: AUG 2027 MISSION -->
-          <div class="j-panel" id="j-panel-mission">
-            <div class="j-mission-grid">
-              <div class="j-mission-card">
-                <span class="j-mission-tag">COMPLETED · JUL–DEC 2026</span>
-                <h4>Accenture (5 Months)</h4>
-                <p>Clean exit with relieving letter. Honest disclosure in BGV &amp; resume. Zero overlap with Cognizant.</p>
-              </div>
-              <div class="j-mission-card active">
-                <span class="j-mission-tag">PHASE 1 · DEC 2026 – MAR 2027</span>
-                <h4>Core Java + Spring Boot (90%) + DSA 250+</h4>
-                <p>Core Java internals, EmbarkX Spring Boot + React eCommerce, PostgreSQL/SQL, and daily DSA (NeetCode 150 / Striver A2Z).</p>
-              </div>
-              <div class="j-mission-card">
-                <span class="j-mission-tag">BACKUP · FEB / MAR 2027</span>
-                <h4>Cognizant GenC (Base Camp)</h4>
-                <p>Enter with Java + Spring Boot mastery to secure a real development project while continuing evening prep.</p>
-              </div>
-              <div class="j-mission-card">
-                <span class="j-mission-tag">PHASE 2 · MAR – JUL 2027</span>
-                <h4>AI Eng + System Design + DSA 450+</h4>
-                <p>Transformers/Mini-GPT, Production RAG + Evals, LangGraph Agents + MCP, Spring AI, HLD/LLD, and mock interviews for Aug 2027.</p>
-              </div>
-            </div>
-
-            <div class="j-rules-box">
-              <h4>4 Non-Negotiable Rules (16 Dec 2026 – 31 Jul 2027)</h4>
-              <ul>
-                <li><strong>Zero-Day Rule:</strong> Minimum 1 DSA problem + 1 GitHub commit every single day before sleeping.</li>
-                <li><strong>Phone Out of Room:</strong> Phone stays in another room during deep-work blocks.</li>
-                <li><strong>No Passive Watching:</strong> Only keyboard coding and problem solving counts as study.</li>
-                <li><strong>Weekly Audit:</strong> Every Wednesday night, review solo solves and weak topics.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 7: SURYA PRATAP SHANDILYA — CAREER ACTION PLAN, FLOWCHART & MIND MAP (DEC 2026 - EARLY 2028) -->
-      <section class="section career-section" id="career-action-plan">
-        <div class="container">
-          <div class="cp-header-bar">
-            <div class="section-header" style="margin-bottom: 0;">
-              <span class="section-eyebrow">CAREER ACTION PLAN • DEC 2026 – EARLY 2028</span>
-              <h2 class="section-title">Surya Pratap Shandilya — Career Action Plan, Flowchart &amp; Mind Map Tracker</h2>
-              <p class="section-subtitle">
-                100% Product-Based Company (PBC) SDE-1 / L3 Roadmap with live age tracking, decision simulation, and prep checklist.
-              </p>
-            </div>
-            <button type="button" class="btn btn-sm btn-ghost" id="cp-print-btn">🖨️ Export / Print PDF Snapshot</button>
-          </div>
-
-          <!-- PROFILE METADATA -->
-          <div class="cp-meta-grid">
-            <div class="cp-meta-card">
-              <span class="cp-meta-label">Name</span>
-              <span class="cp-meta-val">Surya Pratap Shandilya</span>
-            </div>
-            <div class="cp-meta-card">
-              <span class="cp-meta-label">DOB: 04 Oct 2003 · Live Age</span>
-              <span class="cp-meta-val mono" id="cp-live-age">23y 2m</span>
-            </div>
-            <div class="cp-meta-card">
-              <span class="cp-meta-label">Graduation</span>
-              <span class="cp-meta-val">B.Tech CSE, May 2026</span>
-            </div>
-            <div class="cp-meta-card">
-              <span class="cp-meta-label">Prior Experience</span>
-              <span class="cp-meta-val">5m (ASE, Accenture Jul–Dec '26 · Clean Exit)</span>
-            </div>
-            <div class="cp-meta-card">
-              <span class="cp-meta-label">Ultimate Target</span>
-              <span class="cp-meta-val mono">SDE-1 / SWE II (L3) @ PBC / Google</span>
-            </div>
-          </div>
-
-          <!-- 3 INTERACTIVE VIEWS -->
-          <div class="cp-nav-tabs">
-            <button type="button" class="cp-tab-btn active" data-cpview="flowchart">1. Interactive Decision Flowchart</button>
-            <button type="button" class="cp-tab-btn" data-cpview="mindmap">2. Preparation Mind Map &amp; Tracker</button>
-            <button type="button" class="cp-tab-btn" data-cpview="timeline">3. Timeline, Exact Age &amp; Experience</button>
-          </div>
-
-          <!-- VIEW 1: INTERACTIVE DECISION FLOWCHART -->
-          <div class="cp-view active" id="cp-view-flowchart">
-            <div class="cp-sim-bar">
-              <span style="font-size: 0.86rem; color: #cbd5e1; font-weight: 600;">Simulate Career Path:</span>
-              <div class="cp-sim-btns">
-                <button type="button" class="cp-sim-btn active" data-sim="all">Show Both Branches</button>
-                <button type="button" class="cp-sim-btn" data-sim="A">Simulate Branch A (Cognizant Joined)</button>
-                <button type="button" class="cp-sim-btn" data-sim="B">Simulate Branch B (No Cognizant)</button>
-              </div>
-            </div>
-
-            <div class="cp-flow-phase1">
-              <span class="cp-badge cyan">COMMON STARTING PHASE • 19 DEC 2026 – MID-2027 (JUNE 2027)</span>
-              <h3>Full-Throttle Core Preparation (Applies Whether Cognizant Comes OR Not)</h3>
-              <p style="color: #94a3b8; font-size: 0.88rem;">
-                Full-time daily execution covering DSA, LLD, Core CS, Java &amp; Spring Boot, and Applied AI Engineering.
-              </p>
-              <div class="cp-flow-tags">
-                <span>DSA (250–300 LeetCode Med/Hard)</span>
-                <span>Java &amp; Spring Boot + 2 Prod Projects</span>
-                <span>LLD (OOP, SOLID, Patterns)</span>
-                <span>Core CS (OS, DBMS, SQL, CN)</span>
-                <span>Applied AI (LLMs, RAG, Agents)</span>
-              </div>
-            </div>
-
-            <div class="cp-arrow-down">↓</div>
-
-            <div class="cp-decision-node">
-              <h4>◆ DECISION NODE: COGNIZANT JOINING STATUS (FEB – MAY 2027)</h4>
-              <p>Does the Cognizant GenC joining arrive in the Feb – May 2027 window?</p>
-            </div>
-
-            <div class="cp-branches">
-              <!-- BRANCH A -->
-              <div class="cp-branch branch-a" id="cp-branch-a">
-                <span class="cp-badge green">BRANCH A • YES, COGNIZANT JOINING COMES</span>
-                <h4>Join Cognizant Immediately &amp; Keep Prepping</h4>
-                <ul>
-                  <li>Join Cognizant immediately (stops gap, builds experience &amp; salary stability, honest Accenture BGV).</li>
-                  <li>Continue daily DSA, Spring Boot, LLD &amp; AI prep alongside work.</li>
-                  <li><strong>Mid-2027 Action:</strong> Aggressive outreach — cold emails, referrals &amp; applications targeting <strong>ONLY Product-Based Companies (PBCs / Google L3)</strong>.</li>
-                </ul>
-                <div class="cp-subbranches">
-                  <div class="cp-subcard">
-                    <strong>✅ Sub-Branch A1: PBC Cracked in Mid-2027</strong>
-                    <p>Switch immediately to the Product-Based Company as SDE-1 / L3.</p>
-                  </div>
-                  <div class="cp-subcard">
-                    <strong>🔁 Sub-Branch A2: PBC Not Cracked Yet</strong>
-                    <p>Stay at Cognizant, complete 1 full year (up to Early 2028) to hit ~1.5 YOE, keep prepping, and crack a PBC in Early 2028.</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- BRANCH B -->
-              <div class="cp-branch branch-b" id="cp-branch-b">
-                <span class="cp-badge amber">BRANCH B • NO COGNIZANT JOINING</span>
-                <h4>Uninterrupted Prep + Mid-2027 Mandatory Employment</h4>
-                <ul>
-                  <li>Continue uninterrupted full-time preparation until Mid-2027 (finish 2 prod projects + DSA + AI).</li>
-                  <li><strong>Mid-2027 Action (Mandatory Employment Rule):</strong> Aggressive outreach targeting <strong>BOTH PBCs AND batch-hiring Service-Based Companies</strong> (employment post Mid-2027 is mandatory).</li>
-                </ul>
-                <div class="cp-subbranches">
-                  <div class="cp-subcard">
-                    <strong>🚀 Sub-Branch B1: PBC Cracked Directly</strong>
-                    <p>Join the Product-Based Company directly as SDE-1 / Early Career L3.</p>
-                  </div>
-                  <div class="cp-subcard">
-                    <strong>💼 Sub-Branch B2: Service-Based / Batch-Hiring Cracked</strong>
-                    <p>Join immediately to lock employment, work max ≤ 1 year while continuing prep, and switch to a Product-Based Company.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="cp-arrow-down">↘ &nbsp;&nbsp; ↓ &nbsp;&nbsp; ↙</div>
-
-            <div class="cp-converge">
-              <span class="cp-badge green">FINAL CONVERGING GOAL NODE</span>
-              <h3>SDE-1 / Software Engineer II (L3) @ Product-Based Company / Google</h3>
-              <p style="color: #cbd5e1; font-size: 0.9rem;">Both Branch A and Branch B converge at the exact same destination.</p>
-              <div class="cp-golden-banner">
-                Post Mid-2027: 100% Locked-in Target for Product-Based Company | Early 2028: 110% Guaranteed PBC SDE-1 / L3 Transition.
-              </div>
-            </div>
-          </div>
-
-          <!-- VIEW 2: INTERACTIVE PREPARATION MIND MAP -->
-          <div class="cp-view" id="cp-view-mindmap">
-            <div class="cp-overall-bar-box">
-              <div class="cp-overall-top">
-                <span>Overall Preparation Progress (19 Dec 2026 – Mid 2027)</span>
-                <span class="mono" id="cp-overall-pct">0/28 (0%)</span>
-              </div>
-              <div class="cp-progress-track">
-                <div class="cp-progress-fill" id="cp-overall-fill" style="width: 0%;"></div>
-              </div>
-            </div>
-            <div class="cp-mindmap-grid" id="cp-mindmap-grid"></div>
-          </div>
-
-          <!-- VIEW 3: TIMELINE, AGE & EXPERIENCE -->
-          <div class="cp-view" id="cp-view-timeline">
-            <div class="cp-table-wrap">
-              <table class="cp-table">
-                <thead>
-                  <tr>
-                    <th>Timeline</th>
-                    <th>Exact Age (DOB: 04 Oct 2003)</th>
-                    <th>Cumulative Exp</th>
-                    <th>Milestone &amp; Focus</th>
-                    <th>Target Action</th>
-                  </tr>
-                </thead>
-                <tbody id="cp-timeline-body"></tbody>
-              </table>
-            </div>
           </div>
         </div>
       </section>

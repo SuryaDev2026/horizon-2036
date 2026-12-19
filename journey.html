@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Journey &amp; Live Tracker — HORIZON 2036</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/journey.css" />
+    <script defer src="js/nav-hud.js"></script>
+    <script defer src="js/journey.js"></script>
+  </head>
+  <body>
+    <header class="topbar" id="topbar">
+      <div class="container topbar-inner">
+        <a href="index.html#gateway" class="brand">
+          <span class="brand-mark">◈</span>
+          <span class="brand-text">HORIZON <span class="accent-text">2036</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html#gateway">Gateway</a>
+          <a href="index.html#world-tour">World Tour</a>
+          <a href="index.html#mind-gym">IQ Mind Gym</a>
+          <a href="index.html#manifestation">Manifestation</a>
+          <a href="index.html#sanctuary">Sanctuary</a>
+          <a href="journey.html" class="active-route" style="color: #2dd4bf;">My Journey</a>
+          <a href="career-plan.html">Career Plan</a>
+        </nav>
+        <div class="topbar-badges">
+          <div class="hud-pill" title="Current Mind Rank and XP">
+            <span class="hud-label" id="nav-rank">Explorer</span>
+            <span class="hud-value mono" id="nav-xp">0 XP</span>
+          </div>
+          <div class="hud-pill hud-pill-teal" title="Stamped countries in your World Passport">
+            <span>Passport</span>
+            <span class="hud-value mono" id="nav-stamps">0/12</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section journey-section" id="journey-tracker" style="padding-top: 6.5rem;">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">ROAD TO AUGUST 2027 • GOOGLE SDE-1</span>
+            <h2 class="section-title">My Journey &amp; Live Sheet Tracker</h2>
+            <p class="section-subtitle">
+              16 Dec 2026 → 31 Jul 2027 (228 Days). Tick each completed block to log hours automatically in real time.
+            </p>
+          </div>
+
+          <!-- LIVE JOURNEY HUD -->
+          <div class="journey-hud">
+            <div class="j-hud-card">
+              <span class="j-hud-label">Days Left to 31 Jul 2027</span>
+              <span class="j-hud-val" id="j-days-left">227</span>
+            </div>
+            <div class="j-hud-card">
+              <span class="j-hud-label">Total Hours Logged</span>
+              <span class="j-hud-val" id="j-total-hours">0.0h</span>
+            </div>
+            <div class="j-hud-card">
+              <span class="j-hud-label">Journey Streak</span>
+              <span class="j-hud-val" id="j-streak">0d</span>
+            </div>
+            <div class="j-hud-card">
+              <span class="j-hud-label">DSA Problems Solved</span>
+              <div class="dsa-counter-row">
+                <button type="button" class="dsa-step-btn" id="j-dsa-minus">-</button>
+                <span class="j-hud-val" id="j-dsa-val">0</span>
+                <button type="button" class="dsa-step-btn" id="j-dsa-plus">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- DAILY TIMETABLE BLUEPRINT -->
+          <div class="timetable-strip">
+            <div class="timetable-strip-title">Daily Timetable Blueprint</div>
+            <div class="timetable-chips">
+              <span class="tt-chip"><b>5–6 AM</b> Workout 1</span>
+              <span class="tt-chip"><b>6–7 AM</b> Fresh + Bath</span>
+              <span class="tt-chip focus"><b>7–10 AM</b> DSA (3h)</span>
+              <span class="tt-chip focus"><b>10 AM–12 PM</b> AI Eng (2h)</span>
+              <span class="tt-chip"><b>12–1 PM</b> Break / Rest</span>
+              <span class="tt-chip focus"><b>1–6 PM</b> Java / Spring Boot (5h)</span>
+              <span class="tt-chip"><b>6–9 PM</b> Exercise + Dinner</span>
+              <span class="tt-chip focus"><b>9–10 PM</b> SD / Core (1h)</span>
+              <span class="tt-chip focus"><b>10–11 PM</b> Revision (1h)</span>
+            </div>
+          </div>
+
+          <!-- SUB-TABS -->
+          <div class="journey-subtabs">
+            <button type="button" class="j-subtab active" data-jtab="sheet">📊 Live Sheet (Dec '26 – Jul '27)</button>
+            <button type="button" class="j-subtab" data-jtab="hours">⏱️ Hours &amp; Analytics Sheet</button>
+            <button type="button" class="j-subtab" data-jtab="mission">🎯 Aug 2027 Mission &amp; Rules</button>
+          </div>
+
+          <!-- SUB-PANEL 1: LIVE EXCEL SHEET -->
+          <div class="j-panel active" id="j-panel-sheet">
+            <div class="j-controls">
+              <div class="j-controls-group">
+                <label for="j-month-filter">View:</label>
+                <select id="j-month-filter" class="j-select">
+                  <option value="week">Current 7 Days</option>
+                  <option value="2026-12">December 2026 (16–31)</option>
+                  <option value="2027-01">January 2027</option>
+                  <option value="2027-02">February 2027</option>
+                  <option value="2027-03">March 2027</option>
+                  <option value="2027-04">April 2027</option>
+                  <option value="2027-05">May 2027</option>
+                  <option value="2027-06">June 2027</option>
+                  <option value="2027-07">July 2027 (1–31)</option>
+                  <option value="all">All 228 Days (Full Sheet)</option>
+                </select>
+                <button type="button" class="btn btn-sm btn-ghost" id="j-jump-today">Jump to Today</button>
+              </div>
+              <div class="j-controls-group">
+                <button type="button" class="btn btn-sm btn-ghost" id="j-export-csv">⬇ Export Excel (.csv)</button>
+              </div>
+            </div>
+
+            <div class="j-sheet-wrap">
+              <table class="j-sheet">
+                <thead id="j-sheet-head"></thead>
+                <tbody id="j-sheet-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SUB-PANEL 2: HOURS & ANALYTICS SHEET -->
+          <div class="j-panel" id="j-panel-hours">
+            <div class="j-hours-grid" id="j-hours-grid"></div>
+            <div class="j-sheet-wrap">
+              <table class="j-sheet">
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>DSA</th>
+                    <th>AI Eng</th>
+                    <th>Java / Spring Boot</th>
+                    <th>SD / Core</th>
+                    <th>Revision</th>
+                    <th>Total Hours</th>
+                  </tr>
+                </thead>
+                <tbody id="j-monthly-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SUB-PANEL 3: AUG 2027 MISSION -->
+          <div class="j-panel" id="j-panel-mission">
+            <div class="j-mission-grid">
+              <div class="j-mission-card">
+                <span class="j-mission-tag">COMPLETED · JUL–DEC 2026</span>
+                <h4>Accenture (5 Months)</h4>
+                <p>Clean exit with relieving letter. Honest disclosure in BGV &amp; resume. Zero overlap with Cognizant.</p>
+              </div>
+              <div class="j-mission-card active">
+                <span class="j-mission-tag">PHASE 1 · DEC 2026 – MAR 2027</span>
+                <h4>Core Java + Spring Boot (90%) + DSA 250+</h4>
+                <p>Core Java internals, EmbarkX Spring Boot + React eCommerce, PostgreSQL/SQL, and daily DSA (NeetCode 150 / Striver A2Z).</p>
+              </div>
+              <div class="j-mission-card">
+                <span class="j-mission-tag">BACKUP · FEB / MAR 2027</span>
+                <h4>Cognizant GenC (Base Camp)</h4>
+                <p>Enter with Java + Spring Boot mastery to secure a real development project while continuing evening prep.</p>
+              </div>
+              <div class="j-mission-card">
+                <span class="j-mission-tag">PHASE 2 · MAR – JUL 2027</span>
+                <h4>AI Eng + System Design + DSA 450+</h4>
+                <p>Transformers/Mini-GPT, Production RAG + Evals, LangGraph Agents + MCP, Spring AI, HLD/LLD, and mock interviews for Aug 2027.</p>
+              </div>
+            </div>
+
+            <div class="j-rules-box">
+              <h4>4 Non-Negotiable Rules (16 Dec 2026 – 31 Jul 2027)</h4>
+              <ul>
+                <li><strong>Zero-Day Rule:</strong> Minimum 1 DSA problem + 1 GitHub commit every single day before sleeping.</li>
+                <li><strong>Phone Out of Room:</strong> Phone stays in another room during deep-work blocks.</li>
+                <li><strong>No Passive Watching:</strong> Only keyboard coding and problem solving counts as study.</li>
+                <li><strong>Weekly Audit:</strong> Every Wednesday night, review solo solves and weak topics.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>HORIZON 2036</strong> — Built as your private 10-year gateway to global freedom, sharp intellect, and daily discipline.
+        </div>
+        <div class="footer-actions">
+          <a href="index.html#gateway" class="btn btn-sm btn-ghost">← Back to Gateway</a>
+          <a href="career-plan.html" class="btn btn-sm btn-ghost">Open Career Plan →</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
